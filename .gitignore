@@ -1,0 +1,73 @@
+### OS ###
+.DS_Store
+Thumbs.db
+
+### IDEs ###
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+### Logs ###
+*.log
+logs/
+
+### Build outputs ###
+build/
+out/
+bin/
+dist/
+.gradle/
+**/build/
+**/out/
+**/bin/
+**/dist/
+
+### Gradle ###
+.gradle/
+.gradle-cache/
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+local.properties
+
+### Maven ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### Java / Kotlin ###
+*.class
+*.jar
+*.war
+*.ear
+*.hprof
+hs_err_pid*
+replay_pid*
+
+### Android ###
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.ap_
+*.dex
+*.so
+*.o
+*.a
+*.keystore
+*.jks
+*.pem
+*.key
+*.p12
+
+# Generated files
+*.lock
+*.map
+
+### Misc ###
+*.orig
+*.rej
+*.bak
+*.tmp
+*.swp
+
