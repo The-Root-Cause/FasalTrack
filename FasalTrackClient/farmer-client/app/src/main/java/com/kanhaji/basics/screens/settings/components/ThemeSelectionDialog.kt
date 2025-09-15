@@ -2,6 +2,9 @@ package com.kanhaji.basics.screens.settings.components
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Brightness4
+import androidx.compose.material.icons.outlined.Brightness5
+import androidx.compose.material.icons.outlined.BrightnessLow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import com.kanhaji.basics.composables.RadioItem
@@ -41,7 +44,7 @@ fun ThemeSelectionDialog(
                 }
             )
         ),
-        icon = Icons.Outlined.Add,
+        icon = if (ThemeManager.isDarkTheme) Icons.Outlined.Brightness4 else Icons.Outlined.Brightness5,
         onConfirm = onConfirm,
         onDismiss = {
             // Restore original theme on cancel

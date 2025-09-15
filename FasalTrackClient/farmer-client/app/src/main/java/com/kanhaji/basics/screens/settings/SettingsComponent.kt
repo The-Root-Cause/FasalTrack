@@ -23,6 +23,10 @@ import com.kanhaji.basics.screens.settings.components.ColorPickerDialog
 import com.kanhaji.basics.screens.settings.components.ThemeSelectionDialog
 import com.kanhaji.basics.screens.settings.components.colorToHex
 import com.kanhaji.basics.theme.ThemeManager
+import com.kanhaji.basics.language.AppLanguage
+import com.kanhaji.basics.language.Language
+import com.kanhaji.basics.language.LanguageSettings
+import com.kanhaji.basics.language.LanguageSelectionDialog
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -42,10 +46,10 @@ fun SettingsComponent() {
             header = "Themes",
             items = settingItems
         ),
-//        Group(
-//            header = "App Settings",
-//            items = AppSettingsItems.get(context)
-//        )
+        Group(
+            header = "Language",
+            items = LanguageSettings.get()
+        )
     )
 
 
@@ -95,6 +99,19 @@ fun SettingsComponent() {
                             colorToHex(color)
                         )
                     }
+                }
+            )
+        }
+
+        // app level settings
+        if (LanguageSettings.showLanguageDialog) {
+            LanguageSelectionDialog(
+                onDismiss = { LanguageSettings.showLanguageDialog = false },
+                onConfirm = { LanguageSettings.showLanguageDialog = false },
+                initialSelection = when (AppLanguage.currentLanguage) {
+                    Language.ENGLISH -> 0
+                    Language.HINDI -> 1
+                    Language.ODIA -> 2
                 }
             )
         }

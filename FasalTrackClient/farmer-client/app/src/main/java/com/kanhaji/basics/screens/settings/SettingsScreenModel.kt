@@ -30,6 +30,7 @@ import com.kanhaji.basics.entity.SettingItems
 import com.kanhaji.basics.extensions.toTitleCase
 import com.kanhaji.basics.icons.Kmp
 import com.kanhaji.basics.screens.settings.components.hexToColor
+import com.kanhaji.basics.screens.settings.language.SettingsLanguageManager
 import com.kanhaji.basics.theme.ThemeManager
 import com.kanhaji.basics.theme.isDynamicColorSupported
 import kotlinx.coroutines.launch
@@ -38,6 +39,7 @@ object SettingsScreenModel : ScreenModel {
 
     var showColorPicker by mutableStateOf(false)
     var showThemeDialog by mutableStateOf(false)
+
 
     private fun updateAmoledSetting(enabled: Boolean) {
         ThemeManager.isAmoled = enabled
@@ -72,12 +74,13 @@ object SettingsScreenModel : ScreenModel {
     fun getSettingItems(): List<SettingItems> {
         val items = mutableListOf<SettingItems>()
 
+        var strings by mutableStateOf(SettingsLanguageManager.currentStrings)
         // App Theme
         items.add(
             SettingItems(
                 id = "app_theme",
-                title = "App Theme",
-                description = "Select the theme for app",
+                title = strings.appThemeTitle,
+                description = strings.appThemeDescription,
                 icon = if (ThemeManager.isDarkTheme) Icons.Outlined.Brightness4 else Icons.Outlined.Brightness5,
                 widget = {
                     KButton(
@@ -106,8 +109,8 @@ object SettingsScreenModel : ScreenModel {
             items.add(
                 SettingItems(
                     id = "pitch_black",
-                    title = "Pitch Black",
-                    description = "Useful for OLED displays to save battery",
+                    title = strings.pitchBlackTitle,
+                    description = strings.pitchBlackDescription,
                     icon = Icons.Outlined.DarkMode,
                     widget = {
                         KSwitch(
@@ -125,8 +128,8 @@ object SettingsScreenModel : ScreenModel {
             items.add(
                 SettingItems(
                     id = "dynamic_color",
-                    title = "Dynamic Color",
-                    description = "Enable wallpaper based colors",
+                    title = strings.dynamicColorTitle,
+                    description = strings.dynamicColorDescription,
                     icon = Icons.Outlined.ColorLens,
                     widget = {
                         KSwitch(
@@ -144,8 +147,8 @@ object SettingsScreenModel : ScreenModel {
             items.add(
                 SettingItems(
                     id = "app_color",
-                    title = "App Color",
-                    description = "Select a color for your app",
+                    title = strings.appColorTitle,
+                    description = strings.appColorDescription,
                     icon = Icons.Outlined.Colorize,
                     widget = {},
                     onClick = { showColorPicker = true }
@@ -156,8 +159,8 @@ object SettingsScreenModel : ScreenModel {
         items.add(
             SettingItems(
                 id = "colorize_bars",
-                title = "Colorize Bars",
-                description = "Colorize status and app bars",
+                title = strings.colorizeBarsTitle,
+                description = strings.colorizeBarsDescription,
                 icon = Icons.Outlined.CreditCard,
                 widget = {
                     KSwitch(
