@@ -22,8 +22,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import com.kanhaji.basics.composables.KAppBar
 import com.kanhaji.basics.composables.KButton
+import com.therootcause.fasaltrack.client.farmer.home.presentation.HomeScreen
 import com.therootcause.fasaltrack.client.farmer.registration.presentation.components.InputField
 import com.therootcause.fasaltrack.client.farmer.registration.presentation.components.OtpInput
 import com.therootcause.fasaltrack.client.farmer.registration.presentation.components.OtpStatus
@@ -34,6 +37,7 @@ import com.therootcause.fasaltrack.client.farmer.util.toTitleCase
 fun RegistrationComponent(
     screenModel: RegistrationScreenModel
 ) {
+    val navigator = LocalNavigator.currentOrThrow
     val registrationString = remember { RegistrationLanguageManager.currentStrings }
     Scaffold(
         topBar = { KAppBar(title = registrationString.screenTitle) }
@@ -131,13 +135,19 @@ fun RegistrationComponent(
                 Spacer(modifier = Modifier.height(24.dp))
 
                 KButton(
-                    onClick = { screenModel.registerApiCall() },
+                    onClick = {
+//                        screenModel.registerApiCall()
+                        navigator.push(HomeScreen)
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
                     shape = fieldShape
                 ) {
-                    Text(registrationString.registerButton, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        registrationString.registerButton,
+                        style = MaterialTheme.typography.titleMedium
+                    )
                 }
             }
         }
